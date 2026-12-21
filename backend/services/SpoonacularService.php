@@ -60,6 +60,8 @@ class SpoonacularService
         // The API key stays on the server and is never returned in the response.
         $url = 'https://api.spoonacular.com' . $path . '?'
             . http_build_query([...$params, 'apiKey'=>$this->apiKey], '', '&', PHP_QUERY_RFC3986);
+        require_once __DIR__ . '/../middleware/RequestLog.php';
+        RequestLog::info('SPOONACULAR call ' . $path);
         $handle = curl_init($url);
         curl_setopt_array($handle, [
             CURLOPT_RETURNTRANSFER => true,
@@ -82,6 +84,7 @@ class SpoonacularService
             $this->logFailure($path, $httpCode, 0);
             throw new ApiException('Food information is unavailable right now. Please try again later.', 503);
         }
+        RequestLog::info('SPOONACULAR success ' . $path . ' HTTP=' . $httpCode);
         return $decoded;
     }
 

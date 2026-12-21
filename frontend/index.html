@@ -68,10 +68,9 @@
           <a class="nav-item" href="#/profile" data-route-link="profile"
             ><i class="bi bi-person-circle"></i><span>My profile</span></a
           >
-          <a class="nav-item" href="#/login" data-route-link="login"
-            ><i class="bi bi-box-arrow-right"></i
-            ><span>Sign out / login</span></a
-          >
+          <button type="button" class="nav-item" data-action="logout">
+            <i class="bi bi-box-arrow-right"></i><span>Sign out</span>
+          </button>
         </nav>
         <div class="side-bottom">
           <div class="side-bottom-icon"><i class="bi bi-stars"></i></div>
@@ -101,20 +100,11 @@
             </div>
           </div>
           <div class="topbar-actions">
-            <span class="demo-label"
-              >
-            <label for="demoRole" class="visually-hidden"
-              >Choose role</label
-            >
-            <select
-              id="demoRole"
-              class="form-select role-picker"
-              title="Preview a role (not authentication)"
-            >
-              <option value="client">Client preview</option>
-              <option value="trainer">Trainer preview</option>
-              <option value="admin">Admin preview</option>
-            </select>
+            <span
+              id="authenticatedRole"
+              class="muted"
+              style="font-size: 12px"
+            ></span>
             <a href="#/profile" class="avatar-circle" aria-label="Profile"
               >JD</a
             >
@@ -122,7 +112,8 @@
         </header>
         <main id="appView" class="view-container" aria-live="polite"></main>
         <footer class="footer-note">
-          FitTrack Connect 
+          FitTrack Connect <span>·</span> Authenticated portal
+          <span>·</span> FlightPHP / MySQL
         </footer>
       </div>
     </div>

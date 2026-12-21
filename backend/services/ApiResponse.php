@@ -8,6 +8,10 @@ class ApiResponse
         try {
             Flight::json($action(), $successCode);
         } catch (ApiException $e) {
+            if (in_array($e->status(), [401, 403], true)) {
+                require_once __DIR__ . '/../middleware/RequestLog.php';
+                RequestLog::error('REJECT ' . $e->status() . ' ' . get_class($e));
+            }
             Flight::json(['error' => $e->getMessage()], $e->status());
         } catch (PDOException $e) {
             self::logError('Database error', $e);

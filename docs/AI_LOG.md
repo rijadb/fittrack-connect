@@ -71,3 +71,35 @@ Main prompts (summarized):
 5. Spoonacular initially returned HTTP 503 because no API key was configured. After adding a key to the Git-ignored local configuration, GET /api/nutrition/search?q=banana successfully returned ingredient results from the external API.
 6. A workout-plan/exercise association returned HTTP 400 (Unknown field: title) when plan-update fields were mistakenly sent to the association endpoint. Using the endpoint's expected sets, reps, rest_seconds and sort_order fields produced HTTP 201.
    Verification: PHP syntax checks and service validation tests passed in the prepared package. Local Swagger tests succeeded for Users, Exercises, Workout Plans, Appointments and Progress Logs CRUD operations; workout plan/exercise linking returned HTTP 201; live Spoonacular search returned banana-related ingredient results. A full authentication/authorization flow and frontend-to-API integration have not yet been implemented or tested.
+
+## Milestone 4 — Authentication, Authorization and Frontend Integration
+
+**AI Tool:** ChatGPT
+
+### AI Assistance
+
+- Assisted with implementing JWT authentication, password hashing and role-based authorization.
+- Helped connect the frontend to existing REST API endpoints.
+- Assisted with request logging, error handling and security testing.
+
+### Main Prompts (summarized)
+
+1. Implement JWT authentication and reusable authorization middleware.
+2. Connect the existing frontend to the backend API.
+3. Troubleshoot local environment and API routing issues.
+
+### Issues Identified and Corrected
+
+**1. Database connection**
+
+The application initially connected to the wrong MySQL server instance. Switching to MySQL 8.0 restored access to the existing FitTrack Connect database.
+
+**2. API routing**
+
+FlightPHP incorrectly removed the `/api` prefix from incoming requests, resulting in HTTP 404 responses. Updating `backend/router.php` resolved the routing issue.
+
+### Testing
+
+DAO, service validation, password hashing, JWT signature and authorization policy tests passed. Registration, login and logout were successfully tested locally. Unauthorized requests returned HTTP 401, while restricted requests from an authenticated client returned HTTP 403.
+
+Further role-based CRUD and frontend integration testing remains pending.
