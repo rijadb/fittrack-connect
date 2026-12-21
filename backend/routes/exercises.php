@@ -1,2 +1,2 @@
 <?php
-CrudRoutes::register('/api/exercises', $exerciseService);
+CrudRoutes::register('/api/exercises', $exerciseService, $resourcePolicy, $authMiddleware);

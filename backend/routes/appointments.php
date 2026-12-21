@@ -1,2 +1,2 @@
 <?php
-CrudRoutes::register('/api/appointments', $appointmentService);
+CrudRoutes::register('/api/appointments', $appointmentService, $resourcePolicy, $authMiddleware);

@@ -1,2 +1,2 @@
 <?php
-CrudRoutes::register('/api/progress-logs', $progressLogService);
+CrudRoutes::register('/api/progress_logs', $progressLogService, $resourcePolicy, $authMiddleware);

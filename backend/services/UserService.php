@@ -15,14 +15,20 @@ class UserService extends CrudService
         foreach (['name' => 100, 'email' => 190] as $field => $length) {
             $this->string($input, $field, $length);
         }
-        if (array_key_exists('name', $input) && $input['name'] === '') throw new ApiException('Name is required.');
-        if (array_key_exists('email', $input) && !filter_var($input['email'], FILTER_VALIDATE_EMAIL)) {
+        if (array_key_exists('name', $input) && $input['name'] === '')
+            throw new ApiException('Name is required.');
+        if (
+            array_key_exists('email', $input) &&
+            !filter_var($input['email'], FILTER_VALIDATE_EMAIL)
+        ) {
             throw new ApiException('Invalid email address.');
         }
         $this->enum($input, 'role', ['admin', 'trainer', 'client']);
         if (array_key_exists('password', $input)) {
             $this->string($input, 'password', 100);
-            if (strlen($input['password']) < 8) throw new ApiException('Password must contain at least 8 characters.');
+            if (strlen($input['password']) < 8)
+                throw new ApiException('Password must contain at least 8 characters.');
+
             $input['password_hash'] = password_hash($input['password'], PASSWORD_DEFAULT);
             unset($input['password']);
         }
