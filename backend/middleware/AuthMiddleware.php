@@ -11,7 +11,10 @@ final class AuthMiddleware
         $header = (string)($_SERVER['HTTP_AUTHORIZATION'] ?? $_SERVER['REDIRECT_HTTP_AUTHORIZATION'] ?? '');
         if ($header === '' && function_exists('getallheaders')) {
             foreach (getallheaders() as $key => $value) {
-                if (strcasecmp($key, 'authorization') === 0) { $header = (string)$value; break; }
+                if (strcasecmp($key, 'authorization') === 0) {
+                    $header = (string)$value;
+                    break;
+                }
             }
         }
         if (!preg_match('/^Bearer ([A-Za-z0-9_.-]+)$/D', $header, $matches)) {

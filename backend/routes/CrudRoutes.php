@@ -8,12 +8,19 @@ require_once __DIR__ . '/../middleware/ErrorHandlingMiddleware.php';
 
 class CrudRoutes
 {
-    public static function register(string $path, CrudService $service, ResourcePolicy $policy,
-                                    AuthMiddleware $auth): void
-    {
+    public static function register(
+        string $path,
+        CrudService $service,
+        ResourcePolicy $policy,
+        AuthMiddleware $auth
+    ): void {
         $entity = basename($path);
-        $access = static fn(array $roles) => [new RequestLoggingMiddleware(),
-            new ErrorHandlingMiddleware(), $auth, new RoleMiddleware($roles)];
+        $access = static fn(array $roles) => [
+            new RequestLoggingMiddleware(),
+            new ErrorHandlingMiddleware(),
+            $auth,
+            new RoleMiddleware($roles)
+        ];
         $all = ['admin', 'trainer', 'client'];
         $listRoles = $entity === 'users' ? ['admin'] : $all;
         $writeRoles = match ($entity) {

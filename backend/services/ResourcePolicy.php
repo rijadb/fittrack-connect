@@ -5,11 +5,26 @@ require_once __DIR__ . '/../dao/WorkoutPlanDao.php';
 final class ResourcePolicy
 {
     public function __construct(private WorkoutPlanDao $plans) {}
-    private function user(): array { return Flight::get('auth.user') ?? []; }
-    private function id(): int { return (int)($this->user()['id'] ?? 0); }
-    private function role(): string { return (string)($this->user()['role'] ?? ''); }
-    private function admin(): bool { return $this->role() === 'admin'; }
-    private function denied(): never { throw new ApiException('You do not have permission for this record.', 403); }
+    private function user(): array
+    {
+        return Flight::get('auth.user') ?? [];
+    }
+    private function id(): int
+    {
+        return (int)($this->user()['id'] ?? 0);
+    }
+    private function role(): string
+    {
+        return (string)($this->user()['role'] ?? '');
+    }
+    private function admin(): bool
+    {
+        return $this->role() === 'admin';
+    }
+    private function denied(): never
+    {
+        throw new ApiException('You do not have permission for this record.', 403);
+    }
 
     private function assignedClients(): array
     {
@@ -35,7 +50,8 @@ final class ResourcePolicy
     private function canRead(string $entity, array $r): bool
     {
         if ($this->admin() || $entity === 'exercises') return true;
-        $id = $this->id(); $role = $this->role();
+        $id = $this->id();
+        $role = $this->role();
         return match ($entity) {
             'users' => (int)$r['id'] === $id,
             'workout_plans' => $role === 'trainer' ? (int)$r['trainer_id'] === $id
@@ -51,7 +67,8 @@ final class ResourcePolicy
     public function write(string $entity, ?array $existing, array $input = []): void
     {
         if ($this->admin()) return;
-        $id = $this->id(); $role = $this->role();
+        $id = $this->id();
+        $role = $this->role();
         $allowed = match ($entity) {
             'users' => $role !== '' && $existing && (int)$existing['id'] === $id &&
                 !array_key_exists('role', $input),
@@ -71,8 +88,10 @@ final class ResourcePolicy
         // Do not let a non-admin reassign records to another user after creation.
         if ($existing && in_array($entity, ['progress_logs', 'appointments', 'workout_plans'], true)) {
             foreach (['trainer_id', 'client_id'] as $key) {
-                if (isset($input[$key]) && isset($existing[$key]) &&
-                    (int)$input[$key] !== (int)$existing[$key]) $this->denied();
+                if (
+                    isset($input[$key]) && isset($existing[$key]) &&
+                    (int)$input[$key] !== (int)$existing[$key]
+                ) $this->denied();
             }
         }
     }

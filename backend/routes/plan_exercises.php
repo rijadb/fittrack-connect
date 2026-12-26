@@ -1,7 +1,11 @@
 <?php
 $authLink = [new RequestLoggingMiddleware(), new ErrorHandlingMiddleware(), $authMiddleware];
-$writeLink = [new RequestLoggingMiddleware(), new ErrorHandlingMiddleware(), $authMiddleware,
-    new RoleMiddleware(['admin','trainer'])];
+$writeLink = [
+    new RequestLoggingMiddleware(),
+    new ErrorHandlingMiddleware(),
+    $authMiddleware,
+    new RoleMiddleware(['admin', 'trainer'])
+];
 Flight::route('GET /api/workout-plans/@id/exercises', function ($id) use ($planExerciseService, $resourcePolicy) {
     ApiResponse::run(function () use ($id, $planExerciseService, $resourcePolicy) {
         $planId = ApiResponse::positiveId((string)$id);
