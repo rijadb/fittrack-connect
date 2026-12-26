@@ -35,7 +35,7 @@ try {
 class Flight
 {
     private static array $storage = [];
-    public static function set(string $key, $value): void
+    public static function set(string $key, mixed $value): void
     {
         self::$storage[$key] = $value;
     }
