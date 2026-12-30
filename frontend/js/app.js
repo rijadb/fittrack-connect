@@ -579,23 +579,39 @@ const peopleOptions = (role) =>
     .map((user) => ({ value: user.id, label: user.name }));
 const fieldsByEntity = {
   users: [
-    { key: "name", label: "Full name", required: true },
-    { key: "email", label: "Email", type: "email", required: true },
+    {
+      key: "name",
+      label: "Full name",
+      required: true,
+      maxLength: 100,
+    },
+
+    {
+      key: "email",
+      label: "Email",
+      type: "email",
+      required: true,
+      maxLength: 190,
+    },
+
     {
       key: "role",
       label: "Role",
       options: ["client", "trainer", "admin"],
       required: true,
     },
+
     {
       key: "password",
       label: "Password (required on create)",
       type: "password",
+      minLength: 8,
+      maxLength: 100,
     },
   ],
   workout_plans: [
-    { key: "title", label: "Plan name", required: true },
-    { key: "focus", label: "Focus", required: true },
+    { key: "title", label: "Plan name", required: true, maxLength: 150 },
+    { key: "focus", label: "Focus", required: true, maxLength: 120 },
     {
       key: "level",
       label: "Difficulty",
@@ -705,17 +721,29 @@ const fieldsByEntity = {
 };
 function fieldHtml(field, value) {
   const fieldId = `edit-${field.key}`;
+
   const required = field.required ? "required" : "";
+
+  const minLength =
+    field.minLength === undefined ? "" : `minlength="${field.minLength}"`;
+
+  const maxLength =
+    field.maxLength === undefined ? "" : `maxlength="${field.maxLength}"`;
+
   if (field.options) {
     const options =
       typeof field.options === "function"
         ? field.options()
         : field.options.map((item) => ({ value: item, label: item }));
+
     return `<label for="${fieldId}">${safe(field.label)}<select id="${fieldId}" class="form-select" name="${field.key}" ${required}>${options.map((item) => `<option value="${safe(item.value)}" ${String(value ?? "") === String(item.value) ? "selected" : ""}>${safe(item.label)}</option>`).join("")}</select></label>`;
   }
-  if (field.type === "textarea")
-    return `<label for="${fieldId}">${safe(field.label)}<textarea id="${fieldId}" class="form-control" name="${field.key}" rows="2">${safe(value)}</textarea></label>`;
-  return `<label for="${fieldId}">${safe(field.label)}<input id="${fieldId}" class="form-control" name="${field.key}" type="${field.type || "text"}" value="${field.type === "password" ? "" : safe(value)}" ${field.min === undefined ? "" : `min="${field.min}"`} ${field.max === undefined ? "" : `max="${field.max}"`} ${field.step ? `step="${safe(field.step)}"` : ""} ${required}></label>`;
+
+  if (field.type === "textarea") {
+    return `<label for="${fieldId}">${safe(field.label)}<textarea id="${fieldId}" class="form-control" name="${field.key}" rows="2" ${minLength} ${maxLength} ${required}>${safe(value)}</textarea></label>`;
+  }
+
+  return `<label for="${fieldId}">${safe(field.label)}<input id="${fieldId}" class="form-control" name="${field.key}" type="${field.type || "text"}" value="${field.type === "password" ? "" : safe(value)}" ${field.min === undefined ? "" : `min="${field.min}"`} ${field.max === undefined ? "" : `max="${field.max}"`} ${field.step ? `step="${safe(field.step)}"` : ""} ${minLength} ${maxLength} ${required}></label>`;
 }
 function openEditor(entity, id = null) {
   if (!Object.hasOwn(fieldsByEntity, entity)) return;

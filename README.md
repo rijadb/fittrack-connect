@@ -28,6 +28,41 @@ Navigation is hash-routed (`#/dashboard`, `#/plans`, etc.) and swaps HTML view t
 
 The database contains five core entities and six tables. The schema is documented in [docs/ERD.md](docs/ERD.md) and [docs/ERD.png](docs/ERD.png).
 
+## Running Locally
+
+Requirements:
+
+- PHP 8.2+ with PDO MySQL, cURL and OpenSSL
+- MySQL
+- Composer
+
+1. Import `database/fittrack_connect.sql` into MySQL.
+2. Copy `backend/config/config.example.php` to
+   `backend/config/config.php`.
+3. Configure the database connection, Spoonacular API key,
+   and JWT secret in the private configuration file.
+4. Install PHP dependencies:
+
+   ```bash
+   cd backend
+   composer install
+   ```
+
+5. Return to the project root and start the PHP server:
+
+   ```bash
+   php -S 127.0.0.1:8001 -t . backend/router.php
+   ```
+
+Application: http://127.0.0.1:8001/frontend/
+
+Swagger UI: http://127.0.0.1:8001/docs
+
+API health check: http://127.0.0.1:8001/api/health
+
+The frontend and backend run on the same origin.
+The private configuration file and runtime logs are excluded from Git.
+
 ## Database setup
 
 The MySQL database schema and sample data are provided in `database/fittrack_connect.sql`.
@@ -52,4 +87,28 @@ Authentication middleware validates incoming tokens, while role-based authorizat
 | Trainer | Manage own workout plans, exercises and assigned client resources according to access policies. |
 | Client  | View assigned plans, manage own progress and appointments, search foods and access own profile. |
 
-Public registration creates client accounts
+Public registration creates client accounts.
+
+## Live Deployment
+
+FitTrack Connect is deployed on InfinityFree with a PHP/FlightPHP REST API and a hosted MySQL database.
+
+- **Live application:** https://fittrackconnect.infinityfreeapp.com/
+- **Swagger UI:** https://fittrackconnect.infinityfreeapp.com/docs
+- **OpenAPI specification:** https://fittrackconnect.infinityfreeapp.com/openapi.json
+
+### Demo Accounts
+
+| Role    | Email                    | Password                         |
+| ------- | ------------------------ | -------------------------------- |
+| Admin   | admin@example.com        | 09307a3b90d02d6b94f486ee0f91f231 |
+| Trainer | alex.trainer@example.com | 969b548099cf7ee3d17b098061efbfaa |
+| Client  | client@example.com       | a60a9e6cdf407fb097f5add0ec1d9dc1 |
+
+The Admin manages users and application resources. Trainers manage workout plans and exercises. Clients can access assigned workout plans and maintain their progress logs.
+
+### Deployment Notes
+
+The frontend communicates with the FlightPHP REST API using JavaScript fetch requests. The deployed application uses a hosted MySQL database and integrates Spoonacular for ingredient search and nutrition information.
+
+Database credentials, the JWT secret, and the Spoonacular API key are stored in a private server-side configuration file and are excluded from Git.
