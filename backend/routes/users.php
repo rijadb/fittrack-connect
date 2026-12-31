@@ -3,7 +3,9 @@
 Flight::route('GET /api/users/directory', function () use ($userDao) {
     ApiResponse::run(static function () use ($userDao): array {
         return array_map(static fn($user) => [
-            'id' => $user['id'], 'name' => $user['name'], 'role' => $user['role']
+            'id' => $user['id'],
+            'name' => $user['name'],
+            'role' => $user['role']
         ], $userDao->findAll());
     });
 })->addMiddleware([$authMiddleware]);

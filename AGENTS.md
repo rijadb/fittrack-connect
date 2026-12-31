@@ -16,7 +16,13 @@ FitTrack Connect is a client–trainer personal training portal with five core e
 
 ## Architecture boundaries
 
-1. `frontend/views/*.html` contain structure only. `frontend/js/app.js` handles view navigation and user interactions, while `frontend/js/api.js` handles backend AJAX requests. In M5, further separate the frontend into MVC and API service modules.
+1. `frontend/views/*.html` contain structure only. `frontend/js/app.js` handles view navigation and user interactions, while `frontend/js/api.js` handles backend AJAX requests.
+   The frontend follows an MVC-style separation:
+   `frontend/views/*.html` contain HTML templates,
+   `frontend/js/app.js` handles navigation, rendering and
+   user interactions, while `frontend/js/api.js` centralizes
+   backend API requests.
+
 2. `backend/routes/` defines endpoints, reads requests, calls services, and returns JSON.
 3. `backend/services/` handles validation, permissions/business logic and database access through DAO classes. External API logic belongs in a dedicated service.
 4. `backend/config/Database.php` creates the PDO connection.
@@ -30,7 +36,7 @@ FitTrack Connect is a client–trainer personal training portal with five core e
 - Database tables/columns: snake_case, plural table names (`workout_plans`, `progress_logs`).
 - PHP class names: PascalCase (`WorkoutPlanService`, `WorkoutPlanDao`).
 - PHP methods/JS functions: camelCase (`getById`, `renderPlans`).
-- REST endpoints: plural nouns (`/api/workout-plans`, `/api/progress-logs`).
+- REST endpoints: plural nouns (`/api/workout_plans`, `/api/progress_logs`).
 - JS view templates: short lowercase names (`plans.html`, `progress.html`).
 - Consistent UX: dark navy sidebar, lime accent, accessible labels, responsive content, clear empty/error states.
 - Return appropriate HTTP codes (200, 201, 400, 401, 403, 404, 500), no credentials or internal error traces in responses.
@@ -45,8 +51,46 @@ FitTrack Connect is a client–trainer personal training portal with five core e
 - Update documentation when important changes are made.
 - Keep the code organized and easy to maintain.
 
-## Current implementation status (Milestone 4)
+## Current implementation status
 
-- The MySQL schema and reusable PDO DAOs are implemented under `database/` and `backend/dao/`.
-- FlightPHP REST routes are in `backend/routes/`; input validation and business logic are in `backend/services/`; API bootstrap is `backend/index.php`.
-- OpenAPI is at
+- The MySQL database contains five core entities and the
+  `plan_exercises` junction table.
+- Reusable PDO DAOs are implemented in `backend/dao/`.
+- FlightPHP REST routes are defined in `backend/routes/`.
+- Business logic and server-side validation are implemented
+  in `backend/services/`.
+- JWT authentication, role-based authorization, resource
+  ownership checks, logging and error handling are implemented.
+- The frontend uses a hash-based SPA with HTML view templates.
+- `frontend/js/app.js` handles navigation, rendering and
+  user interactions.
+- `frontend/js/api.js` centralizes backend API requests.
+- Client-side form validation and server-side input validation
+  are implemented.
+- Spoonacular integration provides ingredient search and
+  nutrition information through the backend.
+- API documentation is available through Swagger UI at `/docs`
+  and the OpenAPI specification at `/openapi.json`.
+- The application is deployed on InfinityFree.
+
+## Deployment
+
+- Live application:
+  https://fittrackconnect.infinityfreeapp.com/
+- Swagger documentation:
+  https://fittrackconnect.infinityfreeapp.com/docs
+- Production database credentials, JWT secret and external
+  API keys are stored in a private configuration file.
+- Never commit secrets, local configuration files or logs.
+- The backend directory is protected against direct HTTP
+  access on the production server.
+
+## Maintenance guidelines
+
+- Keep the existing frontend and backend architecture.
+- Use `frontend/js/api.js` for backend HTTP requests.
+- Validate incoming data in backend services.
+- Enforce permissions on the server, not only in the UI.
+- Use prepared statements for database operations.
+- Keep API documentation aligned with implemented endpoints.
+- Do not expose credentials or detailed server errors.
